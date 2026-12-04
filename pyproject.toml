@@ -10,30 +10,30 @@ authors = [
     {name = "Wristband", email = "support@wristband.dev"},
 ]
 license = "MIT"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 dependencies = [
     "fastapi>=0.133.0,<0.134.0",
-    "httpx>=0.28.1,<0.29.0",
+    "httpx2>=2.17.1",
     "python-dotenv>=1.0.1,<2.0.0",
     "uvicorn>=0.34.0,<0.35.0",
-    "wristband-python-m2m-auth==0.1.0",
-    "wristband-python-jwt==0.1.1",
+    "wristband-python-m2m-auth==0.2.0",
+    "wristband-python-jwt==0.2.0",
 ]
 
 [project.optional-dependencies]
 dev = [
     "flake8>=6.0.0,<7.0.0",
     "flake8-pyproject>=1.2.0",
-    "black>=23.0.0",
+    "black>=26.3.1",
     "isort>=5.12.0",
     "mypy>=1.10.0",
-    "pip-audit>=2.0.0",
+    "pip-audit>=2.10.1",
     "bandit>=1.7.0",
 ]
 
 [project.urls]
 "Homepage" = "https://wristband.dev"
-"Repository" = "https://github.com/wristband-dev/m2m-python-auth-demo"
+"Repository" = "https://github.com/wristband-dev/m2m-python-demo-app"
 "Documentation" = "https://docs.wristband.dev"
 
 [tool.setuptools.packages.find]
@@ -47,7 +47,7 @@ max-line-length = 120
 extend-ignore = ["E203", "W503"]
 
 [tool.mypy]
-python_version = "3.10"
+python_version = "3.11"
 strict = true
 warn_return_any = true
 warn_unused_configs = true
@@ -59,7 +59,7 @@ explicit_package_bases = true
 
 [tool.black]
 line-length = 120
-target-version = ['py310']
+target-version = ['py311']
 
 [tool.isort]
 profile = "black"
