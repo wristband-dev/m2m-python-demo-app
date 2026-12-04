@@ -1,6 +1,6 @@
 """HTTP client functions for calling the protected APIs."""
 
-import httpx
+import httpx2
 
 from auth import async_wristband_m2m_auth, sync_wristband_m2m_auth
 
@@ -11,7 +11,7 @@ def get_protected_data_sync() -> str:
     """Call the sync protected API using the sync M2M auth client."""
     token = sync_wristband_m2m_auth.get_token()
 
-    response = httpx.get(
+    response = httpx2.get(
         f"{_BASE_URL}/api/sync/protected/data",
         headers={"Authorization": f"Bearer {token}"},
     )
@@ -27,7 +27,7 @@ async def get_protected_data_async() -> str:
     """Call the async protected API using the async M2M auth client."""
     token = await async_wristband_m2m_auth.get_token()
 
-    async with httpx.AsyncClient() as client:
+    async with httpx2.AsyncClient() as client:
         response = await client.get(
             f"{_BASE_URL}/api/async/protected/data",
             headers={"Authorization": f"Bearer {token}"},

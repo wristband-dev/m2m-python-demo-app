@@ -31,11 +31,13 @@ def get_sync_public_data() -> JSONResponse:
     """
     try:
         protected_message = get_protected_data_sync()
-        return JSONResponse(content={
-            "public_message": "Sync public API called protected API successfully!",
-            "protected_message": protected_message,
-            "timestamp": _now(),
-        })
+        return JSONResponse(
+            content={
+                "public_message": "Sync public API called protected API successfully!",
+                "protected_message": protected_message,
+                "timestamp": _now(),
+            }
+        )
     except Exception as ex:
         return JSONResponse(status_code=500, content={"error": str(ex)})
 
@@ -66,11 +68,13 @@ async def get_async_public_data() -> JSONResponse:
     """
     try:
         protected_message = await get_protected_data_async()
-        return JSONResponse(content={
-            "public_message": "Async public API called protected API successfully!",
-            "protected_message": protected_message,
-            "timestamp": _now(),
-        })
+        return JSONResponse(
+            content={
+                "public_message": "Async public API called protected API successfully!",
+                "protected_message": protected_message,
+                "timestamp": _now(),
+            }
+        )
     except Exception as ex:
         return JSONResponse(status_code=500, content={"error": str(ex)})
 
