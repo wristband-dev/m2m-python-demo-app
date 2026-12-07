@@ -2,7 +2,7 @@
 
 import os
 
-from wristband.m2m_auth import AsyncWristbandM2MAuthClient, WristbandM2MAuthClient, WristbandM2MAuthConfig
+from wristband.python_m2m_auth import AsyncWristbandM2MAuthClient, WristbandM2MAuthClient, WristbandM2MAuthConfig
 from wristband.python_jwt import WristbandJwtValidatorConfig, create_wristband_jwt_validator
 
 __all__ = ["async_wristband_m2m_auth", "sync_wristband_m2m_auth", "wristband_jwt_validator"]
